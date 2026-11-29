@@ -1,5 +1,55 @@
 [
   {
+    "id": "116",
+    "slug": "amazon-sde-1-9365",
+    "company": "Amazon",
+    "role": "SDE - 1",
+    "category": "Software",
+    "badge": "Active",
+    "logoBg": "bg-blue-600",
+    "location": "Remote / Pan India",
+    "jobType": "Full-Time",
+    "batch": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "29 - 32 LPA",
+    "experience": "Freshers / 0-1 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://www.amazon.jobs/en/jobs/10432823/software-development-engineer-i-finops-fp-a",
+    "eligibility": [
+      "B.Tech / B.E / BCA / MCA / B.Sc or related degree",
+      "Eligible batches: 2024, 2025, 2026",
+      "Strong fundamental knowledge and quick learning mindset"
+    ],
+    "description": "Amazon is actively hiring for the position of SDE - 1. Freshers and early career professionals with relevant problem solving skills are encouraged to apply directly.",
+    "responsibilities": [
+      "Collaborate with cross-functional teams to build and scale features.",
+      "Write clean, maintainable, and well-tested code.",
+      "Participate in agile sprints, code reviews, and technical documentation."
+    ],
+    "requirements": [
+      "Familiarity with core programming fundamentals and databases.",
+      "Good communication and collaborative problem-solving skills.",
+      "Demonstrated project portfolio or previous internship experience is a plus."
+    ],
+    "selectionProcess": [
+      "Round 1: Online Assessment / Resume Shortlisting",
+      "Round 2: Technical Interview (Core Concepts + Problem Solving)",
+      "Round 3: HR / Fitment Discussion"
+    ],
+    "snehalTips": "Tailor your resume specifically for SDE - 1 at Amazon. Keep it strictly to 1 page with live project links.",
+    "featured": true,
+    "tags": [
+      "Amazon",
+      "SDE - 1",
+      "Software",
+      "Freshers"
+    ]
+  },
+  {
     "id": "115",
     "slug": "amazon-sde-intern-2091",
     "company": "Amazon",
