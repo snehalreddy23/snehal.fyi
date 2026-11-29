@@ -1,5 +1,53 @@
 [
   {
+    "id": "115",
+    "slug": "amazon-sde-intern-2091",
+    "company": "Amazon",
+    "role": "SDE Intern",
+    "category": "Software",
+    "badge": "Active",
+    "logoBg": "bg-cyan-600",
+    "location": "Bengaluru",
+    "jobType": "Full-Time",
+    "batch": [
+      "2027+"
+    ],
+    "salary": "10-12 LPA",
+    "experience": "Freshers / 0-1 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://amazon.jobs/en-gb/jobs/10541345/sde-i-intern-amazon-university-talent-acquisition",
+    "eligibility": [
+      "B.Tech / B.E / BCA / MCA / B.Sc or related degree",
+      "Eligible batches: 2027+",
+      "Strong fundamental knowledge and quick learning mindset"
+    ],
+    "description": "Amazon is actively hiring for the position of SDE Intern. Freshers and early career professionals with relevant problem solving skills are encouraged to apply directly.",
+    "responsibilities": [
+      "Collaborate with cross-functional teams to build and scale features.",
+      "Write clean, maintainable, and well-tested code.",
+      "Participate in agile sprints, code reviews, and technical documentation."
+    ],
+    "requirements": [
+      "Familiarity with core programming fundamentals and databases.",
+      "Good communication and collaborative problem-solving skills.",
+      "Demonstrated project portfolio or previous internship experience is a plus."
+    ],
+    "selectionProcess": [
+      "Round 1: Online Assessment / Resume Shortlisting",
+      "Round 2: Technical Interview (Core Concepts + Problem Solving)",
+      "Round 3: HR / Fitment Discussion"
+    ],
+    "snehalTips": "Tailor your resume specifically for SDE Intern at Amazon. Keep it strictly to 1 page with live project links.",
+    "featured": true,
+    "tags": [
+      "Amazon",
+      "SDE Intern",
+      "Software",
+      "Freshers"
+    ]
+  },
+  {
     "id": "114",
     "slug": "cisco-software-engineer-frontend-2025113",
     "company": "Cisco",
