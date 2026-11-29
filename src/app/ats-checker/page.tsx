@@ -150,10 +150,8 @@ Responsibilities:
         setScannerMode("job-specific");
         const formattedJd = `${found.company} — ${found.role}\nLocation: ${found.location} | Batches: ${found.batch.join(", ")} | CTC: ${found.salary}\n\nJob Description:\n${found.description}\n\nKey Responsibilities:\n${found.responsibilities.join("\n")}\n\nRequirements & Skills:\n${found.requirements.join("\n")}\n\nEligibility:\n${found.eligibility.join("\n")}`;
         setJobDescription(formattedJd);
-        if (resumeText.trim()) {
-          setMatchReport(analyzeJobMatch(resumeText, formattedJd));
-          executeAiScan(resumeText, formattedJd, targetRole);
-        }
+        setMatchReport(null);
+        setAiReport(null);
       }
     }
   }, [searchParams]);
@@ -223,10 +221,8 @@ Responsibilities:
     if (found) {
       const jd = `${found.company} — ${found.role}\nLocation: ${found.location} | Batches: ${found.batch.join(", ")} | CTC: ${found.salary}\n\nJob Description:\n${found.description}\n\nKey Responsibilities:\n${found.responsibilities.join("\n")}\n\nRequirements & Skills:\n${found.requirements.join("\n")}\n\nEligibility:\n${found.eligibility.join("\n")}`;
       setJobDescription(jd);
-      if (resumeText.trim()) {
-        setMatchReport(analyzeJobMatch(resumeText, jd));
-        executeAiScan(resumeText, jd, targetRole);
-      }
+      setMatchReport(null);
+      setAiReport(null);
     }
   };
 
@@ -269,21 +265,10 @@ Responsibilities:
         setResumeText(extractedText);
         setPdfPageCount(data.numPages || 1);
         setIsPdfParsing(false);
-
-        // Run scans automatically with visual feedback & auto-scroll
-        setIsScanning(true);
-        setTimeout(() => {
-          if (scannerMode === "general") {
-            setGeneralReport(analyzeResume(extractedText, targetRole));
-            executeAiScan(extractedText, undefined, targetRole);
-            scrollToResults();
-          } else if (jobDescription.trim()) {
-            setMatchReport(analyzeJobMatch(extractedText, jobDescription));
-            executeAiScan(extractedText, jobDescription, targetRole);
-            scrollToResults();
-          }
-          setIsScanning(false);
-        }, 500);
+        // Clear previous report so candidate clicks "Audit My Resume Now"
+        setGeneralReport(null);
+        setMatchReport(null);
+        setAiReport(null);
       } catch (err) {
         console.error("PDF upload error:", err);
         setUploadError(
@@ -298,19 +283,10 @@ Responsibilities:
         const text = (event.target?.result as string) || "";
         setResumeText(text);
         setPdfPageCount(1);
-        setIsScanning(true);
-        setTimeout(() => {
-          if (scannerMode === "general") {
-            setGeneralReport(analyzeResume(text, targetRole));
-            executeAiScan(text, undefined, targetRole);
-            scrollToResults();
-          } else if (jobDescription.trim()) {
-            setMatchReport(analyzeJobMatch(text, jobDescription));
-            executeAiScan(text, jobDescription, targetRole);
-            scrollToResults();
-          }
-          setIsScanning(false);
-        }, 500);
+        // Clear previous report so candidate clicks "Audit My Resume Now"
+        setGeneralReport(null);
+        setMatchReport(null);
+        setAiReport(null);
       };
       reader.onerror = () => {
         setUploadError("Could not read file. Please paste your resume text directly.");
@@ -569,10 +545,7 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
       <div className="flex justify-center">
         <div className="inline-flex items-center bg-[#161618] p-1.5 rounded-2xl border border-white/[0.08] text-xs font-semibold shadow-xl w-full sm:w-auto">
           <button
-            onClick={() => {
-              setScannerMode("general");
-              if (resumeText.trim()) setGeneralReport(analyzeResume(resumeText, targetRole));
-            }}
+            onClick={() => setScannerMode("general")}
             className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
               scannerMode === "general"
                 ? "bg-white text-black shadow"
@@ -584,12 +557,7 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
           </button>
 
           <button
-            onClick={() => {
-              setScannerMode("job-specific");
-              if (resumeText.trim() && jobDescription.trim()) {
-                setMatchReport(analyzeJobMatch(resumeText, jobDescription));
-              }
-            }}
+            onClick={() => setScannerMode("job-specific")}
             className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl transition-all flex items-center justify-center gap-2 ${
               scannerMode === "job-specific"
                 ? "bg-white text-black shadow"
