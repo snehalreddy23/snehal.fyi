@@ -275,7 +275,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // Step 1: Pre-flight PII Sanitization (Compliance with India DPDP Act 2023 & GDPR)
+    // Step 1: Pre-flight PII Sanitization (Strip candidate contact details)
     const sanitizedResume = sanitizePII(resumeText);
 
     // Step 2: Check Distributed Scan Cache

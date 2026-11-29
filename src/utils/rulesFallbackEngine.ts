@@ -26,7 +26,7 @@ const TECH_SKILLS = [
 
 /**
  * Strips Personally Identifiable Information (PII) before any external or AI processing.
- * Fully compliant with India DPDP Act 2023 and GDPR Article 25.
+ * Strips candidate contact identifiers before evaluation.
  */
 export function sanitizePII(text: string): string {
   let cleaned = text;
