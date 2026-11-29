@@ -99,7 +99,7 @@ async function callGroqModel(
         response_format: { type: "json_object" },
         reasoning_effort: effort, // "medium" on 120B for nuanced bullet rewrites; "low" on 20B for fast burst processing
         max_tokens: 2200,
-        temperature: 0.1,
+        temperature: 0,
       }),
     });
     clearTimeout(timeoutId);
