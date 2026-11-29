@@ -1,5 +1,70 @@
 [
   {
+    "id": "114",
+    "slug": "cisco-software-engineer-frontend-2025113",
+    "company": "Cisco",
+    "role": "Software Engineer (Frontend)",
+    "category": "Software",
+    "badge": "Hot",
+    "logoBg": "bg-teal-600",
+    "location": "Hyderabad, India (Hybrid)",
+    "jobType": "Full-Time",
+    "batch": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "₹14.0 - ₹20.0 LPA (Best in Industry)",
+    "experience": "Freshers (Bachelors + 0 Years Experience)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP (Active Hiring)",
+    "applyUrl": "https://careers.cisco.com/global/en/job/CISCISGLOBAL2025113EXTERNALENGLOBAL/Software-Engineer",
+    "eligibility": [
+      "Bachelor's degree in Computer Science, Information Technology, Electronics, or related engineering discipline",
+      "Bachelors + 0 years of previous experience (Freshers & 2024, 2025, 2026 batch graduates eligible)",
+      "Deep interest in building technical expertise in Front-end technologies and intuitive user experiences",
+      "Understanding of software development lifecycle (SDLC) and agile engineering practices (coding, unit testing, debugging)",
+      "Preferred: Hands-on experience with modern frontend tech like React, JavaScript, HTML5, CSS3, and converting Figma mockups into pixel-perfect code"
+    ],
+    "description": "Cisco is hiring Software Engineers (Frontend) in Hyderabad (Job ID: 2025113) for candidates with Bachelors + 0 years experience. In this role, you will build software consistent with Cisco 'Design Thinking Principles' with a focus on simplicity, security, and intuitive user experiences for enterprise networking and AI-era cloud infrastructure.",
+    "responsibilities": [
+      "Develop software consistent with Cisco 'Design Thinking Principles' with a focus on simplification and UX at its core.",
+      "Partner with cross-functional teams including UX design and product management to build high-performance customer solutions.",
+      "Translate Figma design mockups into responsive, accessible, and performant web interfaces.",
+      "Write clean, modular code with unit tests, following secure coding guidelines and enterprise software development best practices.",
+      "Debug and address software defects during development and production to support enterprise customers.",
+      "Contribute to technical design documentation and support continuous improvement of agile engineering practices."
+    ],
+    "requirements": [
+      "Basic knowledge of computer science theories, principles, and concepts acquired through coursework or internships.",
+      "Familiarity with frontend web technologies (React.js, JavaScript, ES6+, CSS3, HTML5).",
+      "Experience using Figma to review UI/UX mockups and implement pixel-perfect components.",
+      "Understanding of version control (Git), testing methodologies, and web performance optimization.",
+      "Strong collaborative communication, curiosity, and analytical problem-solving skills."
+    ],
+    "selectionProcess": [
+      "Round 1: Online Technical Assessment (Frontend/JavaScript concepts, DSA & Aptitude)",
+      "Round 2: Technical Interview 1 (Data Structures, JavaScript & React Hands-on Coding)",
+      "Round 3: Technical Interview 2 (System/Component Design, Figma Walkthrough & Web Fundamentals)",
+      "Round 4: Managerial & Cisco Culture Fitment"
+    ],
+    "snehalTips": "Cisco explicitly mentions 'Bachelors + 0 years experience' and translating Figma mockups into React. Highlight frontend personal projects with live Vercel/Netlify links on your 1-page resume, and showcase clean component structure and responsive design.",
+    "featured": true,
+    "tags": [
+      "Cisco",
+      "Software Engineer",
+      "Frontend",
+      "React",
+      "Hyderabad",
+      "Hybrid",
+      "Freshers",
+      "Figma",
+      "JavaScript",
+      "2025 Batch",
+      "2026 Batch"
+    ]
+  },
+  {
     "id": "113",
     "slug": "akamai-early-career-engineer-4658",
     "company": "Akamai Technologies",
