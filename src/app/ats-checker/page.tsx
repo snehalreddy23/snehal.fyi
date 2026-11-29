@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, Suspense } from "react";
+import { useState, useEffect, useRef, Suspense, Component, ErrorInfo, ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import {
@@ -28,6 +28,35 @@ import {
   ATSReport,
   JobMatchReport,
 } from "@/utils/atsScanner";
+
+class SafeAIReportBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.error("SafeAIReportBoundary caught rendering error:", error, errorInfo);
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="p-4 bg-amber-500/10 border border-amber-500/25 rounded-2xl text-xs text-amber-300 flex items-center justify-between">
+          <span>AI formatting encountered an unexpected token. Displaying high-precision heuristic rules report below.</span>
+          <button
+            onClick={() => this.setState({ hasError: false })}
+            className="text-xs font-semibold px-3 py-1 bg-amber-500/20 hover:bg-amber-500/30 rounded-lg text-amber-200"
+          >
+            Retry
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function ATSCheckerContent() {
   const searchParams = useSearchParams();
@@ -868,21 +897,23 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
 
       {/* Enterprise ATS Readiness & Eligibility Engine */}
       {(aiReport || isAiScanning) && (
-        <EnterpriseAIGradingView
-          aiReport={aiReport}
-          isAiScanning={isAiScanning}
-          targetRoleName={
-            scannerMode === "job-specific"
-              ? "Target Job Match & Role Fit"
-              : targetRole === "sde"
-              ? "Software Development Engineer"
-              : targetRole === "data"
-              ? "Data Engineer & Analyst"
-              : targetRole === "frontend"
-              ? "Frontend Engineer"
-              : "General Tech & IT"
-          }
-        />
+        <SafeAIReportBoundary>
+          <EnterpriseAIGradingView
+            aiReport={aiReport}
+            isAiScanning={isAiScanning}
+            targetRoleName={
+              scannerMode === "job-specific"
+                ? "Target Job Match & Role Fit"
+                : targetRole === "sde"
+                ? "Software Development Engineer"
+                : targetRole === "data"
+                ? "Data Engineer & Analyst"
+                : targetRole === "frontend"
+                ? "Frontend Engineer"
+                : "General Tech & IT"
+            }
+          />
+        </SafeAIReportBoundary>
       )}
 
       {/* ============================================================ */}

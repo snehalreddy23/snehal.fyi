@@ -80,7 +80,7 @@ async function callGroqModel(
   effort: "medium" | "low" = "medium"
 ) {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 12000); // 12s timeout
+  const timeoutId = setTimeout(() => controller.abort(), 15000); // 15s timeout
 
   try {
     const res = await fetch(GROQ_ENDPOINT, {
@@ -98,7 +98,7 @@ async function callGroqModel(
         ],
         response_format: { type: "json_object" },
         reasoning_effort: effort, // "medium" on 120B for nuanced bullet rewrites; "low" on 20B for fast burst processing
-        max_tokens: 1000,
+        max_tokens: 2200,
         temperature: 0.1,
       }),
     });
@@ -108,6 +108,149 @@ async function callGroqModel(
     clearTimeout(timeoutId);
     throw err;
   }
+}
+
+function safeExtractString(val: any, fallback = ""): string {
+  if (typeof val === "string") return val;
+  if (typeof val === "number" || typeof val === "boolean") return String(val);
+  if (val && typeof val === "object") {
+    return val.name || val.skill || val.title || val.text || val.word || val.value || JSON.stringify(val);
+  }
+  return fallback;
+}
+
+function normalizeAIReport(raw: any, fallbackResume: string, targetJd?: string, role?: string): EnterpriseAIReport {
+  if (!raw || typeof raw !== "object") {
+    return generateRulesOnlyReport(fallbackResume, targetJd, role);
+  }
+
+  // 1. Overall Score & Readiness Grade
+  const overallScore =
+    typeof raw.overallScore === "number"
+      ? Math.max(0, Math.min(100, Math.round(raw.overallScore)))
+      : 75;
+
+  const rawGrade = safeExtractString(raw.readinessGrade || raw.workdayGrade, "").toUpperCase();
+  const grade: "A" | "B" | "C" | "D" = ["A", "B", "C", "D"].includes(rawGrade)
+    ? (rawGrade as "A" | "B" | "C" | "D")
+    : overallScore >= 85
+    ? "A"
+    : overallScore >= 70
+    ? "B"
+    : overallScore >= 50
+    ? "C"
+    : "D";
+
+  const gradeLabel = safeExtractString(
+    raw.readinessGradeLabel || raw.workdayGradeLabel,
+    grade === "A"
+      ? "Tier A — Top-Tier Fit"
+      : grade === "B"
+      ? "Tier B — Strong Fit"
+      : grade === "C"
+      ? "Tier C — Gaps Identified"
+      : "Tier D — High Filter Risk"
+  );
+
+  const summaryVerdict = safeExtractString(
+    raw.summaryVerdict,
+    "Candidate evaluated against corporate ATS benchmarks."
+  );
+
+  // 2. Eligibility Status
+  let eligibilityStatus = {
+    passed: true,
+    details: "Passed prerequisite eligibility screening.",
+  };
+  const rawElig = raw.eligibilityStatus || raw.knockoutStatus;
+  if (rawElig && typeof rawElig === "object") {
+    eligibilityStatus = {
+      passed: Boolean(rawElig.passed),
+      details: safeExtractString(rawElig.details, "Prerequisites verified."),
+    };
+  } else if (typeof rawElig === "string") {
+    eligibilityStatus = {
+      passed: true,
+      details: rawElig,
+    };
+  }
+
+  // 3. Five-Pillar Scores
+  const defaultScores = {
+    parseability: { score: 18, max: 20, label: "Layout & Parseability" },
+    hardSkills: { score: 20, max: 25, label: "Hard Skills & Tech Stack" },
+    quantification: { score: 18, max: 25, label: "Google X-Y-Z Metrics" },
+    eligibility: { score: 13, max: 15, label: "Eligibility & Batch Screening" },
+    clarity: { score: 13, max: 15, label: "Clarity & AI Buzzword Check" },
+  };
+
+  const scores: any = {};
+  for (const [key, def] of Object.entries(defaultScores)) {
+    const rawPillar = raw.scores ? raw.scores[key] : null;
+    if (rawPillar && typeof rawPillar === "object") {
+      scores[key] = {
+        score: typeof rawPillar.score === "number" ? Math.min(def.max, Math.max(0, rawPillar.score)) : def.score,
+        max: typeof rawPillar.max === "number" ? rawPillar.max : def.max,
+        label: safeExtractString(rawPillar.label, def.label),
+      };
+    } else if (typeof rawPillar === "number") {
+      scores[key] = {
+        score: Math.min(def.max, Math.max(0, rawPillar)),
+        max: def.max,
+        label: def.label,
+      };
+    } else {
+      scores[key] = def;
+    }
+  }
+
+  // 4. String Array Lists (Defend against objects inside arrays that crash React)
+  const toCleanStringArray = (arr: any): string[] => {
+    if (!Array.isArray(arr)) return [];
+    return arr.map((item) => safeExtractString(item)).filter((s) => s.trim().length > 0);
+  };
+
+  const detectedSkills = toCleanStringArray(raw.detectedSkills);
+  const missingCriticalSkills = toCleanStringArray(raw.missingCriticalSkills);
+  const criticalRedFlags = toCleanStringArray(raw.criticalRedFlags);
+  const aiBuzzwordsFound = toCleanStringArray(raw.aiBuzzwordsFound);
+
+  // 5. Bullet Rewrites
+  const bulletRewrites: any[] = [];
+  if (Array.isArray(raw.bulletRewrites)) {
+    for (const b of raw.bulletRewrites) {
+      if (typeof b === "string" && b.trim().length > 0) {
+        bulletRewrites.push({
+          originalBullet: b,
+          issue: "Lacks quantifiable metrics and active impact verbs.",
+          improvedXYZ: b,
+        });
+      } else if (b && typeof b === "object") {
+        bulletRewrites.push({
+          originalBullet: safeExtractString(b.originalBullet, "Responsible for core engineering tasks."),
+          issue: safeExtractString(b.issue, "Lacks measurable impact and Google X-Y-Z phrasing."),
+          improvedXYZ: safeExtractString(b.improvedXYZ, "Accelerated system performance by 25% by optimizing code."),
+        });
+      }
+    }
+  }
+
+  return {
+    overallScore,
+    readinessGrade: grade,
+    readinessGradeLabel: gradeLabel,
+    summaryVerdict,
+    eligibilityStatus,
+    scores,
+    detectedSkills,
+    missingCriticalSkills,
+    criticalRedFlags,
+    aiBuzzwordsFound,
+    bulletRewrites,
+    workdayGrade: grade,
+    workdayGradeLabel: gradeLabel,
+    knockoutStatus: eligibilityStatus,
+  };
 }
 
 export async function POST(request: Request) {
@@ -288,22 +431,20 @@ ${
       });
     }
 
-    const parsedReport: EnterpriseAIReport = JSON.parse(rawContent);
+    let rawParsed: any;
+    try {
+      rawParsed = JSON.parse(rawContent);
+    } catch (parseErr) {
+      console.warn("Groq JSON parse error, falling back to rules engine:", parseErr);
+      const fallbackReport = generateRulesOnlyReport(sanitizedResume, targetJobContext, role);
+      return NextResponse.json({
+        success: true,
+        isRulesOnlyFallback: true,
+        report: fallbackReport,
+      });
+    }
 
-    // Normalize backward-compatibility fields
-    const grade = parsedReport.readinessGrade || parsedReport.workdayGrade || "C";
-    const gradeLabel = parsedReport.readinessGradeLabel || parsedReport.workdayGradeLabel || `Tier ${grade}`;
-    parsedReport.readinessGrade = grade;
-    parsedReport.readinessGradeLabel = gradeLabel;
-    parsedReport.workdayGrade = grade;
-    parsedReport.workdayGradeLabel = gradeLabel;
-
-    const eligStatus = parsedReport.eligibilityStatus || parsedReport.knockoutStatus || {
-      passed: true,
-      details: "Passed prerequisite eligibility screening.",
-    };
-    parsedReport.eligibilityStatus = eligStatus;
-    parsedReport.knockoutStatus = eligStatus;
+    const parsedReport = normalizeAIReport(rawParsed, sanitizedResume, targetJobContext, role);
 
     // Adjust reservation with real actual token usage
     const actualTokensUsed = groqData.usage?.total_tokens || 1300;
@@ -321,11 +462,10 @@ ${
     });
   } catch (err: unknown) {
     console.error("ATS AI Scan route unexpected error:", err);
-    const fallbackReport = generateRulesOnlyReport("", undefined, undefined);
     return NextResponse.json({
       success: true,
       isRulesOnlyFallback: true,
-      report: fallbackReport,
+      report: generateRulesOnlyReport("", undefined, undefined),
     });
   }
 }

@@ -9,9 +9,6 @@ import {
   Check,
   ShieldCheck,
   Zap,
-  ArrowRight,
-  Target,
-  FileText,
   AlertCircle,
 } from "lucide-react";
 import { EnterpriseAIReport } from "@/types";
@@ -22,14 +19,23 @@ interface Props {
   targetRoleName?: string;
 }
 
+function toText(val: any, fallback = ""): string {
+  if (typeof val === "string") return val;
+  if (typeof val === "number" || typeof val === "boolean") return String(val);
+  if (val && typeof val === "object") {
+    return val.name || val.skill || val.title || val.text || val.word || val.value || "";
+  }
+  return fallback;
+}
+
 export default function EnterpriseAIGradingView({
   aiReport,
   isAiScanning,
-  targetRoleName,
 }: Props) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
   const handleCopyBullet = (text: string, idx: number) => {
+    if (!text) return;
     navigator.clipboard.writeText(text);
     setCopiedIdx(idx);
     setTimeout(() => setCopiedIdx(null), 2000);
@@ -67,11 +73,16 @@ export default function EnterpriseAIGradingView({
 
   if (!aiReport) return null;
 
-  const currentGrade = aiReport.readinessGrade || aiReport.workdayGrade || "C";
-  const currentGradeLabel = aiReport.readinessGradeLabel || aiReport.workdayGradeLabel || `Tier ${currentGrade}`;
-  const elig = aiReport.eligibilityStatus || aiReport.knockoutStatus || {
-    passed: true,
-    details: "Passed prerequisite eligibility screening.",
+  const currentGrade = (toText(aiReport.readinessGrade || aiReport.workdayGrade, "C").toUpperCase() || "C") as "A" | "B" | "C" | "D";
+  const currentGradeLabel = toText(
+    aiReport.readinessGradeLabel || aiReport.workdayGradeLabel,
+    `Tier ${currentGrade}`
+  );
+  
+  const rawElig = aiReport.eligibilityStatus || aiReport.knockoutStatus;
+  const elig = {
+    passed: rawElig && typeof rawElig === "object" ? Boolean(rawElig.passed) : true,
+    details: rawElig && typeof rawElig === "object" ? toText(rawElig.details, "Passed prerequisite screening.") : toText(rawElig, "Passed prerequisite screening."),
   };
 
   // Grade badge color schemes (A-D)
@@ -111,6 +122,44 @@ export default function EnterpriseAIGradingView({
     badge: "bg-blue-500/20 text-blue-300 border-blue-500/40",
     glow: "shadow-blue-500/10",
   };
+
+  // Defensive array extractions
+  const safeScores = aiReport.scores && typeof aiReport.scores === "object" ? aiReport.scores : {};
+  const missingSkills = Array.isArray(aiReport.missingCriticalSkills)
+    ? aiReport.missingCriticalSkills.map((s) => toText(s)).filter((s) => s.length > 0)
+    : [];
+  const detected = Array.isArray(aiReport.detectedSkills)
+    ? aiReport.detectedSkills.map((s) => toText(s)).filter((s) => s.length > 0)
+    : [];
+  const buzzwords = Array.isArray(aiReport.aiBuzzwordsFound)
+    ? aiReport.aiBuzzwordsFound.map((b) => toText(b)).filter((b) => b.length > 0)
+    : [];
+  const rewrites = Array.isArray(aiReport.bulletRewrites)
+    ? aiReport.bulletRewrites
+        .map((item: any) => {
+          if (typeof item === "string" && item.trim().length > 0) {
+            return {
+              originalBullet: item,
+              issue: "Lacks quantifiable metrics and active impact verbs.",
+              improvedXYZ: item,
+            };
+          }
+          if (item && typeof item === "object") {
+            return {
+              originalBullet: toText(item.originalBullet, "Responsible for core engineering tasks."),
+              issue: toText(item.issue, "Lacks measurable impact and Google X-Y-Z phrasing."),
+              improvedXYZ: toText(item.improvedXYZ, "Accelerated system performance by 25% by optimizing code."),
+            };
+          }
+          return null;
+        })
+        .filter(Boolean) as Array<{ originalBullet: string; issue: string; improvedXYZ: string }>
+    : [];
+
+  const overallScoreNum =
+    typeof aiReport.overallScore === "number"
+      ? Math.max(0, Math.min(100, Math.round(aiReport.overallScore)))
+      : 75;
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-500">
@@ -155,11 +204,11 @@ export default function EnterpriseAIGradingView({
               </div>
 
               <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Overall Candidate Rating: {aiReport.overallScore}/100
+                Overall Candidate Rating: {overallScoreNum}/100
               </h2>
 
               <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-2xl">
-                {aiReport.summaryVerdict}
+                {toText(aiReport.summaryVerdict, "Resume evaluated against corporate ATS screening bar.")}
               </p>
 
               <p className="text-[11px] text-neutral-400 pt-1">
@@ -168,82 +217,88 @@ export default function EnterpriseAIGradingView({
             </div>
           </div>
 
-              {/* Model / Engine Stamp */}
-              <div className="self-end lg:self-center text-right shrink-0 flex flex-col items-end gap-1.5">
-                {aiReport.cached && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
-                    <Zap className="w-3 h-3 text-emerald-400" />
-                    Instant Cache (0ms)
-                  </span>
-                )}
-                {aiReport.isRulesOnlyFallback ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full">
-                    <Zap className="w-3 h-3 text-amber-400" />
-                    Heuristic Rules Engine
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-[10px] text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-                    <Sparkles className="w-3 h-3 text-blue-400" />
-                    Groq LPU • AI Tiered Engine
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Rate Limit Fair-Usage Alert (if applicable) */}
-            {aiReport.rateLimitNotice && (
-              <div className="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-2.5 text-xs text-amber-300">
-                <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>{aiReport.rateLimitNotice}</span>
-              </div>
+          {/* Model / Engine Stamp */}
+          <div className="self-end lg:self-center text-right shrink-0 flex flex-col items-end gap-1.5">
+            {aiReport.cached && (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+                <Zap className="w-3 h-3 text-emerald-400" />
+                Instant Cache (0ms)
+              </span>
             )}
+            {aiReport.isRulesOnlyFallback ? (
+              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full">
+                <Zap className="w-3 h-3 text-amber-400" />
+                Heuristic Rules Engine
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-[10px] text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
+                <Sparkles className="w-3 h-3 text-blue-400" />
+                Groq LPU • AI Tiered Engine
+              </span>
+            )}
+          </div>
+        </div>
 
-            {/* Privacy & Compliance Assurance Badge */}
-            <div className="mt-4 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between flex-wrap gap-2 text-[11px] text-neutral-400">
-              <span className="flex items-center gap-1.5 text-neutral-300">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span><strong>Privacy Protected:</strong> Candidate names, emails, phones & handles are stripped before AI evaluation.</span>
-              </span>
-              <span className="text-[10px] text-neutral-500">
-                DPDP Act 2023 & GDPR Compliant • Zero Data Retention
-              </span>
-            </div>
+        {/* Rate Limit Fair-Usage Alert (if applicable) */}
+        {aiReport.rateLimitNotice && (
+          <div className="mt-4 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center gap-2.5 text-xs text-amber-300">
+            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>{toText(aiReport.rateLimitNotice)}</span>
+          </div>
+        )}
+
+        {/* Privacy & Compliance Assurance Badge */}
+        <div className="mt-4 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between flex-wrap gap-2 text-[11px] text-neutral-400">
+          <span className="flex items-center gap-1.5 text-neutral-300">
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+            <span><strong>Privacy Protected:</strong> Candidate names, emails, phones & handles are stripped before AI evaluation.</span>
+          </span>
+          <span className="text-[10px] text-neutral-500">
+            DPDP Act 2023 & GDPR Compliant • Zero Data Retention
+          </span>
+        </div>
 
         {/* 2. Five Pillar Score Bars */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-white/[0.08]">
-          {Object.entries(aiReport.scores).map(([key, item]) => {
-            const pct = Math.round((item.score / item.max) * 100);
-            return (
-              <div
-                key={key}
-                className="bg-black/30 border border-white/5 rounded-2xl p-3 space-y-1.5"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-neutral-400 font-medium text-[11px] truncate">
-                    {item.label}
-                  </span>
-                  <span className="text-white font-bold text-[11px]">
-                    {item.score}/{item.max}
-                  </span>
+        {Object.keys(safeScores).length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6 pt-6 border-t border-white/[0.08]">
+            {Object.entries(safeScores).map(([key, item]: [string, any]) => {
+              const scoreNum = typeof item?.score === "number" ? item.score : typeof item === "number" ? item : 15;
+              const maxNum = typeof item?.max === "number" ? item.max : 25;
+              const labelStr = toText(item?.label, key);
+              const pct = Math.max(0, Math.min(100, Math.round((scoreNum / Math.max(1, maxNum)) * 100)));
+
+              return (
+                <div
+                  key={key}
+                  className="bg-black/30 border border-white/5 rounded-2xl p-3 space-y-1.5"
+                >
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-neutral-400 font-medium text-[11px] truncate">
+                      {labelStr}
+                    </span>
+                    <span className="text-white font-bold text-[11px]">
+                      {scoreNum}/{maxNum}
+                    </span>
+                  </div>
+                  <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all duration-700 ${
+                        pct >= 80
+                          ? "bg-emerald-500"
+                          : pct >= 60
+                          ? "bg-blue-500"
+                          : pct >= 40
+                          ? "bg-amber-500"
+                          : "bg-rose-500"
+                      }`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-700 ${
-                      pct >= 80
-                        ? "bg-emerald-500"
-                        : pct >= 60
-                        ? "bg-blue-500"
-                        : pct >= 40
-                        ? "bg-amber-500"
-                        : "bg-rose-500"
-                    }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* 3. Missing Critical Skills vs Detected Skills */}
@@ -258,10 +313,10 @@ export default function EnterpriseAIGradingView({
             Enterprise screeners check for these essential technologies. Add them to your projects or skills list:
           </p>
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {aiReport.missingCriticalSkills && aiReport.missingCriticalSkills.length > 0 ? (
-              aiReport.missingCriticalSkills.map((skill) => (
+            {missingSkills.length > 0 ? (
+              missingSkills.map((skill, idx) => (
                 <span
-                  key={skill}
+                  key={idx}
                   className="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium"
                 >
                   + {skill}
@@ -285,31 +340,37 @@ export default function EnterpriseAIGradingView({
             Technologies successfully extracted and recognized in your resume:
           </p>
           <div className="flex flex-wrap gap-1.5 pt-1">
-            {aiReport.detectedSkills.map((skill) => (
-              <span
-                key={skill}
-                className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-neutral-200 text-xs font-medium"
-              >
-                ✓ {skill}
+            {detected.length > 0 ? (
+              detected.map((skill, idx) => (
+                <span
+                  key={idx}
+                  className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-neutral-200 text-xs font-medium"
+                >
+                  ✓ {skill}
+                </span>
+              ))
+            ) : (
+              <span className="text-xs text-neutral-500">
+                No specific skills parsed.
               </span>
-            ))}
+            )}
           </div>
         </div>
       </div>
 
       {/* 4. AI Buzzword Blacklist Detected */}
-      {aiReport.aiBuzzwordsFound && aiReport.aiBuzzwordsFound.length > 0 && (
+      {buzzwords.length > 0 && (
         <div className="p-4 bg-rose-500/10 border border-rose-500/25 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
             <div>
               <p className="text-xs font-bold text-white">
-                AI Buzzwords Flagged ({aiReport.aiBuzzwordsFound.length})
+                AI Buzzwords Flagged ({buzzwords.length})
               </p>
               <p className="text-[11px] text-neutral-400">
                 Found overused generic filler words:{" "}
                 <span className="text-rose-300 font-semibold">
-                  {aiReport.aiBuzzwordsFound.join(", ")}
+                  {buzzwords.join(", ")}
                 </span>
                 . Replace them with concrete technical verbs.
               </p>
@@ -319,7 +380,7 @@ export default function EnterpriseAIGradingView({
       )}
 
       {/* 5. 1-Click AI Bullet Rewriter (The Flagship Feature) */}
-      {aiReport.bulletRewrites && aiReport.bulletRewrites.length > 0 && (
+      {rewrites.length > 0 && (
         <div className="bg-[#161618] border border-white/10 rounded-3xl p-6 sm:p-7 space-y-5">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
@@ -336,12 +397,12 @@ export default function EnterpriseAIGradingView({
               </div>
             </div>
             <span className="text-[11px] text-neutral-500 bg-white/5 px-2.5 py-1 rounded-full border border-white/5">
-              {aiReport.bulletRewrites.length} Recommendations
+              {rewrites.length} Recommendations
             </span>
           </div>
 
           <div className="space-y-4">
-            {aiReport.bulletRewrites.map((item, idx) => (
+            {rewrites.map((item, idx) => (
               <div
                 key={idx}
                 className="p-4 sm:p-5 bg-black/40 border border-white/5 hover:border-white/10 rounded-2xl space-y-3 transition"
