@@ -170,8 +170,8 @@ Responsibilities:
     }
   };
 
-  const executeAiScan = async (text: string, jd?: string, role?: string) => {
-    if (!text.trim() || isAiScanning) return;
+  const executeAiScan = async (text: string, jd?: string, role?: string): Promise<boolean> => {
+    if (!text.trim() || isAiScanning) return false;
     setIsAiScanning(true);
     try {
       const res = await fetch("/api/ats/scan", {
@@ -188,28 +188,15 @@ Responsibilities:
       });
       if (res.ok) {
         const data = await res.json();
-        if (data.report) {
+        if (data.report && typeof data.report.overallScore === "number" && data.report.overallScore > 0) {
           setAiReport(data.report);
-          setGeneralReport((prev) =>
-            prev
-              ? {
-                  ...prev,
-                  overallScore: data.report.overallScore,
-                  grade:
-                    data.report.readinessGrade === "A"
-                      ? "Tier A"
-                      : data.report.readinessGrade === "B"
-                      ? "Tier B"
-                      : data.report.readinessGrade === "C"
-                      ? "Tier C"
-                      : "Tier D",
-                }
-              : null
-          );
+          return true;
         }
       }
+      return false;
     } catch (err) {
-      console.warn("AI ATS scan notice:", err);
+      console.warn("AI ATS scan unreachable, routing to standard fallback:", err);
+      return false;
     } finally {
       setIsAiScanning(false);
     }
@@ -304,30 +291,46 @@ Responsibilities:
     }
   };
 
-  const runScan = () => {
+  const runScan = async () => {
     if (!resumeText.trim()) return;
 
     setIsScanning(true);
     setUploadError(null);
-    setTimeout(() => {
+    setGeneralReport(null);
+    setAiReport(null);
+    setMatchReport(null);
+
+    scrollToResults();
+
+    try {
       if (scannerMode === "general") {
-        const result = analyzeResume(resumeText, targetRole);
-        setGeneralReport(result);
-        executeAiScan(resumeText, undefined, targetRole);
-        scrollToResults();
+        // Priority 1: Groq Enterprise AI Engine
+        const aiSuccess = await executeAiScan(resumeText, undefined, targetRole);
+        // Priority 2: If AI is unreachable or fails, seamlessly route to standard regex engine!
+        if (!aiSuccess) {
+          setGeneralReport(analyzeResume(resumeText, targetRole));
+        }
       } else {
         if (!jobDescription.trim()) {
           setUploadError("Please paste or select a target Job Description to compare your resume against.");
           setIsScanning(false);
           return;
         }
-        const match = analyzeJobMatch(resumeText, jobDescription);
-        setMatchReport(match);
-        executeAiScan(resumeText, jobDescription, targetRole);
-        scrollToResults();
+        // Priority 1: Groq Enterprise AI Engine
+        await executeAiScan(resumeText, jobDescription, targetRole);
+        // Detailed cross-matching keywords
+        setMatchReport(analyzeJobMatch(resumeText, jobDescription));
       }
+    } catch (err) {
+      console.warn("Scan execution error, routing to fallback:", err);
+      if (scannerMode === "general") {
+        setGeneralReport(analyzeResume(resumeText, targetRole));
+      } else if (jobDescription.trim()) {
+        setMatchReport(analyzeJobMatch(resumeText, jobDescription));
+      }
+    } finally {
       setIsScanning(false);
-    }, 400);
+    }
   };
 
   const loadSampleData = () => {
@@ -336,15 +339,12 @@ Responsibilities:
     setFileName(null);
     setPdfPageCount(null);
     setShowExtractedPreview(false);
+    setGeneralReport(null);
+    setAiReport(null);
+    setMatchReport(null);
     if (scannerMode === "job-specific") {
       setJobDescription(sampleJD);
-      setMatchReport(analyzeJobMatch(sampleResume, sampleJD));
-      executeAiScan(sampleResume, sampleJD, targetRole);
-    } else {
-      setGeneralReport(analyzeResume(sampleResume, targetRole));
-      executeAiScan(sampleResume, undefined, targetRole);
     }
-    scrollToResults();
   };
 
   const clearAll = () => {
@@ -915,6 +915,89 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
         </SafeAIReportBoundary>
       )}
 
+      {/* Primary AI Actions Hub (Shown exclusively under AI report when active) */}
+      {aiReport && !isAiScanning && scannerMode === "general" && (
+        <div className="apple-glass rounded-3xl p-6 sm:p-7 border border-white/[0.08] shadow-2xl animate-in fade-in slide-in-from-bottom-3 duration-500">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div className="space-y-1 text-center sm:text-left">
+              <div className="inline-flex items-center gap-1.5 text-xs text-blue-400 font-semibold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>AI Prompt & Optimization Actions</span>
+              </div>
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                Export & Re-Engineer With God-Mode AI
+              </h3>
+              <p className="text-xs text-neutral-400 max-w-md leading-relaxed">
+                Copy the Bar-Raiser prompt to paste into ChatGPT/Claude or share your ATS readiness score.
+              </p>
+            </div>
+
+            <div className="flex flex-col items-center sm:items-end gap-2 w-full sm:w-auto">
+              <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto justify-center sm:justify-end">
+                <button
+                  onClick={copyChatGptPrompt}
+                  className="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold text-xs px-4 py-2.5 rounded-full transition shadow-md active:scale-95"
+                  title="Copies a Bar-Raiser engineered prompt with rules & defense scripts for ChatGPT/Claude"
+                >
+                  {copiedPrompt ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Sparkles className="w-3.5 h-3.5 text-blue-200" />}
+                  <span>{copiedPrompt ? "God-Mode Prompt Copied!" : "Copy God-Mode ChatGPT Prompt"}</span>
+                </button>
+
+                <button
+                  onClick={copyReportSummary}
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#161618] hover:bg-[#1f1f23] text-neutral-200 border border-white/10 font-medium text-xs px-3.5 py-2.5 rounded-full transition active:scale-95"
+                >
+                  {copiedReport ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedReport ? "Copied!" : "Copy AI Report"}</span>
+                </button>
+
+                <button
+                  onClick={() => {
+                    clearAll();
+                    window.scrollTo({ top: 220, behavior: "smooth" });
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 bg-[#161618] hover:bg-rose-500/10 hover:border-rose-500/30 text-neutral-300 hover:text-rose-300 border border-white/10 font-medium text-xs px-3.5 py-2.5 rounded-full transition active:scale-95"
+                >
+                  <RotateCcw className="w-3.5 h-3.5 text-rose-400" />
+                  <span>Clear</span>
+                </button>
+
+                <button
+                  onClick={shareScore}
+                  className="inline-flex items-center justify-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold text-xs px-3.5 py-2.5 rounded-full transition active:scale-95"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Share</span>
+                </button>
+              </div>
+
+              {copiedPrompt && (
+                <div className="flex items-center gap-2 text-[11px] text-neutral-300 animate-in fade-in duration-200 bg-white/[0.04] border border-white/[0.08] px-3 py-1 rounded-full">
+                  <span className="text-neutral-400">Ready to paste into:</span>
+                  <a
+                    href="https://chatgpt.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-400 hover:underline font-medium"
+                  >
+                    ChatGPT ↗
+                  </a>
+                  <span className="text-neutral-600">•</span>
+                  <a
+                    href="https://claude.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-400 hover:underline font-medium"
+                  >
+                    Claude ↗
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ============================================================ */}
       {/* JOB-SPECIFIC REPORT OUTPUT */}
       {/* ============================================================ */}
@@ -1149,27 +1232,95 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
       )}
 
       {/* ============================================================ */}
-      {/* GENERAL ATS AUDIT REPORT OUTPUT */}
+      {/* GENERAL ATS AUDIT REPORT OUTPUT (FALLBACK WHEN AI OFFLINE)  */}
       {/* ============================================================ */}
-      {scannerMode === "general" && generalReport && (
+      {scannerMode === "general" && !aiReport && generalReport && (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-          {/* Technical Diagnostics & Optimization Actions (Single Unified Master Score rendered on top in EnterpriseAIGradingView) */}
+          {/* Fallback Banner */}
+          <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <span>
+              Groq AI Engine is currently unreachable. Displaying your instant 7-dimension ATS Rules Audit below so you don&apos;t miss any feedback!
+            </span>
+          </div>
+
+          {/* Main Score Hero Card (Fallback Mode) */}
           <div className="apple-glass rounded-3xl p-6 sm:p-8 border border-white/[0.08] shadow-2xl">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-1 text-center sm:text-left">
-                <div className="inline-flex items-center gap-1.5 text-xs text-blue-400 font-semibold uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Technical Diagnostics & Actions</span>
+              <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                {/* Score Gauge */}
+                <div className="relative w-28 h-28 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      stroke="rgba(255,255,255,0.08)"
+                      strokeWidth="8"
+                      fill="transparent"
+                    />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      stroke={
+                        generalReport.overallScore >= 80
+                          ? "#10b981"
+                          : generalReport.overallScore >= 60
+                          ? "#3b82f6"
+                          : "#f43f5e"
+                      }
+                      strokeWidth="8"
+                      strokeDasharray={`${2 * Math.PI * 40}`}
+                      strokeDashoffset={`${
+                        2 * Math.PI * 40 * (1 - generalReport.overallScore / 100)
+                      }`}
+                      strokeLinecap="round"
+                      fill="transparent"
+                      className="transition-all duration-1000 ease-out"
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-3xl font-extrabold text-white">
+                      {generalReport.overallScore}
+                    </span>
+                    <span className="text-[10px] text-neutral-400 uppercase font-medium">
+                      out of 100
+                    </span>
+                  </div>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  7-Dimension ATS Parameter Audit
-                </h2>
-                <p className="text-xs text-neutral-400 max-w-md leading-relaxed">
-                  Algorithmic verification across ATS readability, layout formatting, action diction, and engineering depth.
-                </p>
+
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2">
+                    <span
+                      className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
+                        generalReport.overallScore >= 80
+                          ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                          : generalReport.overallScore >= 60
+                          ? "bg-blue-500/10 text-blue-300 border-blue-500/30"
+                          : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                      }`}
+                    >
+                      Grade: {generalReport.grade}
+                    </span>
+                    <span className="text-xs text-neutral-400">
+                      Target: {targetRole.toUpperCase()}
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                    {generalReport.overallScore >= 80
+                      ? "Top 5% — ATS Interview Ready"
+                      : generalReport.overallScore >= 60
+                      ? "Competitive — Minor Polish Needed"
+                      : "Critical Fixes Required to Pass ATS"}
+                  </h2>
+                  <p className="text-xs text-neutral-400 max-w-sm leading-relaxed">
+                    Evaluated across 7 core Applicant Tracking System parameters.
+                  </p>
+                </div>
               </div>
 
-              {/* Action Buttons: AI Prompt + Report Copy + Clear + Share */}
+              {/* Action Buttons */}
               <div className="flex flex-col items-center sm:items-end gap-2 w-full sm:w-auto">
                 <div className="flex flex-wrap sm:flex-nowrap gap-2 w-full sm:w-auto justify-center sm:justify-end">
                   <button
@@ -1195,7 +1346,6 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
                       window.scrollTo({ top: 220, behavior: "smooth" });
                     }}
                     className="inline-flex items-center justify-center gap-1.5 bg-[#161618] hover:bg-rose-500/10 hover:border-rose-500/30 text-neutral-300 hover:text-rose-300 border border-white/10 font-medium text-xs px-3.5 py-2.5 rounded-full transition active:scale-95"
-                    title="Clear resume and start fresh"
                   >
                     <RotateCcw className="w-3.5 h-3.5 text-rose-400" />
                     <span>Clear</span>
@@ -1250,8 +1400,8 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
                 <p className="font-semibold text-blue-400">{generalReport.detectedSkills.length} Found</p>
               </div>
               <div className="apple-card p-3 rounded-xl">
-                <span className="text-neutral-500 text-[11px] block">Target Role</span>
-                <p className="font-semibold text-neutral-200">{targetRole.toUpperCase()}</p>
+                <span className="text-neutral-500 text-[11px] block">Missing Skills</span>
+                <p className="font-semibold text-rose-400">{generalReport.suggestedKeywords.length} Recommended</p>
               </div>
             </div>
           </div>
