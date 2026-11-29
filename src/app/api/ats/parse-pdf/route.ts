@@ -51,10 +51,24 @@ export async function POST(request: Request) {
     for (let i = 1; i <= pdf.numPages; i++) {
       const page = await pdf.getPage(i);
       const textContent = await page.getTextContent();
-      const pageText = textContent.items
-        .map((item: any) => item.str || "")
-        .join(" ");
-      fullText += pageText + "\n";
+      
+      let lastY: number | null = null;
+      let pageText = "";
+
+      for (const item of textContent.items as any[]) {
+        if (!item.str && item.str !== " ") continue;
+        if (lastY !== null && item.transform && Math.abs(item.transform[5] - lastY) > 5) {
+          pageText += "\n";
+        } else if (pageText.length > 0 && !pageText.endsWith(" ") && !pageText.endsWith("\n")) {
+          pageText += " ";
+        }
+        pageText += item.str;
+        if (item.transform) {
+          lastY = item.transform[5];
+        }
+      }
+
+      fullText += pageText.trim() + "\n\n";
     }
 
     if (!fullText.trim()) {

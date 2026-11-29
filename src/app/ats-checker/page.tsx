@@ -42,9 +42,13 @@ function ATSCheckerContent() {
   const [selectedJobId, setSelectedJobId] = useState("");
   const [targetRole, setTargetRole] = useState("sde");
   const [fileName, setFileName] = useState<string | null>(null);
+  const [pdfPageCount, setPdfPageCount] = useState<number | null>(null);
+  const [showExtractedPreview, setShowExtractedPreview] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
   const [activeTab, setActiveTab] = useState<"paste" | "upload">("paste");
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [isPdfParsing, setIsPdfParsing] = useState(false);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   // Loading & Results
   const [isScanning, setIsScanning] = useState(false);
@@ -181,12 +185,16 @@ Responsibilities:
     }
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const scrollToResults = () => {
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 250);
+  };
 
+  const processFile = async (file: File) => {
     setFileName(file.name);
     setUploadError(null);
+    setShowExtractedPreview(false);
 
     const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
 
@@ -206,34 +214,36 @@ Responsibilities:
         if (!res.ok || !data.success) {
           setUploadError(
             data.error ||
-              "Could not extract text from this PDF. Please switch to 'Paste Text' and paste your resume text."
+              "Could not extract text from this PDF. Please ensure it is not a scanned image, or switch to 'Paste Text'."
           );
-          setActiveTab("paste");
           setIsPdfParsing(false);
           return;
         }
 
         const extractedText = data.text;
         setResumeText(extractedText);
-        setActiveTab("paste"); // Switch to paste tab so the user can verify their extracted text!
+        setPdfPageCount(data.numPages || 1);
         setIsPdfParsing(false);
 
-        // Run scans automatically
+        // Run scans automatically with visual feedback & auto-scroll
         setIsScanning(true);
-        if (scannerMode === "general") {
-          setGeneralReport(analyzeResume(extractedText, targetRole));
-          executeAiScan(extractedText, undefined, targetRole);
-        } else if (jobDescription.trim()) {
-          setMatchReport(analyzeJobMatch(extractedText, jobDescription));
-          executeAiScan(extractedText, jobDescription, targetRole);
-        }
-        setIsScanning(false);
+        setTimeout(() => {
+          if (scannerMode === "general") {
+            setGeneralReport(analyzeResume(extractedText, targetRole));
+            executeAiScan(extractedText, undefined, targetRole);
+            scrollToResults();
+          } else if (jobDescription.trim()) {
+            setMatchReport(analyzeJobMatch(extractedText, jobDescription));
+            executeAiScan(extractedText, jobDescription, targetRole);
+            scrollToResults();
+          }
+          setIsScanning(false);
+        }, 500);
       } catch (err) {
         console.error("PDF upload error:", err);
         setUploadError(
-          "Network error while parsing PDF. Please switch to 'Paste Text' and paste your resume text directly."
+          "Network error while parsing PDF. Please try again or switch to 'Paste Text' directly."
         );
-        setActiveTab("paste");
         setIsPdfParsing(false);
       }
     } else {
@@ -242,20 +252,34 @@ Responsibilities:
       reader.onload = (event) => {
         const text = (event.target?.result as string) || "";
         setResumeText(text);
-        setActiveTab("paste");
-        if (scannerMode === "general") {
-          setGeneralReport(analyzeResume(text, targetRole));
-          executeAiScan(text, undefined, targetRole);
-        } else if (jobDescription.trim()) {
-          setMatchReport(analyzeJobMatch(text, jobDescription));
-          executeAiScan(text, jobDescription, targetRole);
-        }
+        setPdfPageCount(1);
+        setIsScanning(true);
+        setTimeout(() => {
+          if (scannerMode === "general") {
+            setGeneralReport(analyzeResume(text, targetRole));
+            executeAiScan(text, undefined, targetRole);
+            scrollToResults();
+          } else if (jobDescription.trim()) {
+            setMatchReport(analyzeJobMatch(text, jobDescription));
+            executeAiScan(text, jobDescription, targetRole);
+            scrollToResults();
+          }
+          setIsScanning(false);
+        }, 500);
       };
       reader.onerror = () => {
         setUploadError("Could not read file. Please paste your resume text directly.");
-        setActiveTab("paste");
       };
       reader.readAsText(file);
+    }
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    processFile(file);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
     }
   };
 
@@ -263,29 +287,34 @@ Responsibilities:
     if (!resumeText.trim()) return;
 
     setIsScanning(true);
+    setUploadError(null);
     setTimeout(() => {
       if (scannerMode === "general") {
         const result = analyzeResume(resumeText, targetRole);
         setGeneralReport(result);
         executeAiScan(resumeText, undefined, targetRole);
+        scrollToResults();
       } else {
         if (!jobDescription.trim()) {
-          alert("Please paste the target Job Description to compare your resume against.");
+          setUploadError("Please paste or select a target Job Description to compare your resume against.");
           setIsScanning(false);
           return;
         }
         const match = analyzeJobMatch(resumeText, jobDescription);
         setMatchReport(match);
         executeAiScan(resumeText, jobDescription, targetRole);
+        scrollToResults();
       }
       setIsScanning(false);
-      window.scrollTo({ top: 440, behavior: "smooth" });
-    }, 350);
+    }, 400);
   };
 
   const loadSampleData = () => {
     setResumeText(sampleResume);
     setActiveTab("paste");
+    setFileName(null);
+    setPdfPageCount(null);
+    setShowExtractedPreview(false);
     if (scannerMode === "job-specific") {
       setJobDescription(sampleJD);
       setMatchReport(analyzeJobMatch(sampleResume, sampleJD));
@@ -294,6 +323,7 @@ Responsibilities:
       setGeneralReport(analyzeResume(sampleResume, targetRole));
       executeAiScan(sampleResume, undefined, targetRole);
     }
+    scrollToResults();
   };
 
   const clearAll = () => {
@@ -301,6 +331,8 @@ Responsibilities:
     setJobDescription("");
     setSelectedJobId("");
     setFileName(null);
+    setPdfPageCount(null);
+    setShowExtractedPreview(false);
     setUploadError(null);
     setIsPdfParsing(false);
     setGeneralReport(null);
@@ -678,14 +710,97 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
               className="w-full bg-[#121214] border border-white/[0.08] focus:border-white/20 rounded-2xl p-4 text-xs sm:text-sm text-neutral-200 placeholder-neutral-500 outline-none leading-relaxed"
             />
           ) : (
-            <div className="border border-dashed border-white/15 hover:border-white/30 rounded-2xl p-8 sm:p-12 text-center transition bg-[#121214] space-y-3">
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setIsDragOver(true);
+              }}
+              onDragLeave={(e) => {
+                e.preventDefault();
+                setIsDragOver(false);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                setIsDragOver(false);
+                const file = e.dataTransfer.files?.[0];
+                if (file) processFile(file);
+              }}
+              className={`border border-dashed rounded-2xl p-6 sm:p-10 text-center transition ${
+                isDragOver
+                  ? "border-blue-400 bg-blue-500/[0.06]"
+                  : fileName && resumeText
+                  ? "border-emerald-500/30 bg-emerald-500/[0.02]"
+                  : "border-white/15 hover:border-white/30 bg-[#121214]"
+              } space-y-4`}
+            >
               {isPdfParsing ? (
                 <div className="py-6 flex flex-col items-center justify-center space-y-3">
                   <RefreshCw className="w-8 h-8 text-blue-400 animate-spin" />
                   <div>
                     <p className="text-sm font-semibold text-white">Extracting text from PDF...</p>
-                    <p className="text-xs text-neutral-400 mt-0.5">Reading layout and text streams safely</p>
+                    <p className="text-xs text-neutral-400 mt-0.5">Reading layout, sections, and text streams safely</p>
                   </div>
+                </div>
+              ) : fileName && resumeText ? (
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] text-left">
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <div className="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+                        <FileText className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="text-sm font-semibold text-white truncate max-w-[200px] sm:max-w-xs">
+                            {fileName}
+                          </p>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2 py-0.5 rounded-full">
+                            <CheckCircle2 className="w-3 h-3" />
+                            <span>PDF Verified</span>
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-neutral-400 mt-0.5">
+                          {pdfPageCount ? `${pdfPageCount} Page${pdfPageCount > 1 ? "s" : ""} • ` : ""}
+                          {resumeText.trim().split(/\s+/).length} Words extracted • Ready to scan
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                      <label className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 text-neutral-200 text-xs font-semibold px-3.5 py-2 rounded-full cursor-pointer transition shadow">
+                        <Upload className="w-3 h-3" />
+                        <span>Change File</span>
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept=".pdf,.txt"
+                          onChange={handleFileUpload}
+                          className="hidden"
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => setShowExtractedPreview(!showExtractedPreview)}
+                        className="text-xs text-neutral-400 hover:text-white px-3 py-2 rounded-full border border-white/10 hover:bg-white/5 transition"
+                      >
+                        {showExtractedPreview ? "Hide Text" : "Preview Text"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {scannerMode === "job-specific" && !jobDescription.trim() && (
+                    <div className="p-3 bg-blue-500/10 border border-blue-500/20 rounded-xl text-left text-xs text-blue-300 flex items-center gap-2">
+                      <Target className="w-4 h-4 text-blue-400 shrink-0" />
+                      <span>
+                        PDF ready! Now select a curated job above or paste a target Job Description to compare.
+                      </span>
+                    </div>
+                  )}
+
+                  {showExtractedPreview && (
+                    <div className="text-left p-3.5 bg-black/50 rounded-xl border border-white/5 max-h-48 overflow-y-auto text-xs text-neutral-300 font-mono whitespace-pre-wrap leading-relaxed">
+                      {resumeText}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <>
@@ -694,14 +809,14 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-white">
-                      {fileName ? fileName : "Upload your resume PDF"}
+                      Drag & drop your resume PDF, or browse
                     </p>
                     <p className="text-xs text-neutral-400 mt-1">
                       Private & secure. Text is processed in-memory with personal contact details stripped.
                     </p>
                   </div>
                   <div>
-                    <label className="inline-flex items-center gap-2 bg-white text-black hover:bg-neutral-200 text-xs font-semibold px-4 py-2 rounded-full cursor-pointer transition shadow">
+                    <label className="inline-flex items-center gap-2 bg-white text-black hover:bg-neutral-200 text-xs font-semibold px-5 py-2.5 rounded-full cursor-pointer transition shadow">
                       <span>Browse PDF</span>
                       <input
                         ref={fileInputRef}
@@ -747,6 +862,9 @@ SECTION 3: METRIC DEFENSE SCRIPTS (How to defend each percentage/number in a liv
           </button>
         </div>
       </div>
+
+      {/* Results Anchor */}
+      <div ref={resultsRef} className="scroll-mt-8" />
 
       {/* Enterprise ATS Readiness & Eligibility Engine */}
       {(aiReport || isAiScanning) && (
