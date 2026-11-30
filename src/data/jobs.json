@@ -1,5 +1,58 @@
 [
   {
+    "id": "117",
+    "slug": "amazon-quality-associate-lmaq-10403906",
+    "company": "Amazon",
+    "role": "Quality Associate (LMAQ)",
+    "category": "Analytics",
+    "badge": "Active",
+    "logoBg": "bg-amber-600",
+    "location": "Hyderabad, Telangana",
+    "jobType": "Full-Time",
+    "batch": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "₹4.5 - 6.5 LPA",
+    "experience": "Freshers / 0-2 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://www.amazon.jobs/en/jobs/10403906/quality-associate-lmaq-last-mile-analytics-and-quality-lmaq",
+    "eligibility": [
+      "Bachelor's degree in a quantitative / technical field (Computer Science, Engineering, Statistics)",
+      "Strong oral and written English communication skills",
+      "Eligible batches: 2024, 2025, 2026 graduates"
+    ],
+    "description": "The Last Mile Analytics & Quality (LMAQ) Team at Amazon Dev Center Hyderabad is seeking a Quality Associate to serve as the first line of support for address resolution, geocode correction, map edits, driver support, and static route optimization.",
+    "responsibilities": [
+      "Follow Standard Operating Procedures (SOPs) to perform manual audits and resolve transportation outliers/exceptions.",
+      "Investigate images/videos, listen to customer calls, and transcribe text to solve logistical issues.",
+      "Identify emerging patterns from audits and contribute to process improvements.",
+      "Maintain operational trackers and workflow tools while meeting SLA and productivity goals."
+    ],
+    "requirements": [
+      "Bachelor's degree in CS, IT, Engineering, or Statistics.",
+      "Preferred: Basic experience with SQL and Microsoft Excel (VLOOKUP, Pivot tables).",
+      "Willingness to work in a 24x7 rotational shift environment (5-day work week with 2 consecutive rotational off-days)."
+    ],
+    "selectionProcess": [
+      "Round 1: Online Assessment (Aptitude, Verbal & SQL/Excel basics)",
+      "Round 2: Operational & Situational Judgement Interview",
+      "Round 3: HR / Cultural Fitment Discussion"
+    ],
+    "snehalTips": "Amazon values analytical precision. Highlight SQL, Advanced Excel (Pivot tables, formulas), and any data auditing or analytical coursework/projects on your 1-page resume.",
+    "featured": true,
+    "tags": [
+      "Amazon",
+      "Quality Associate",
+      "LMAQ",
+      "Analytics",
+      "Hyderabad",
+      "Freshers"
+    ]
+  },
+  {
     "id": "116",
     "slug": "amazon-sde-1-9365",
     "company": "Amazon",
