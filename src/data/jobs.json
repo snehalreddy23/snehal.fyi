@@ -1,5 +1,627 @@
 [
   {
+    "id": "129",
+    "slug": "ibm-application-developer-hybrid-cloud-135088",
+    "company": "IBM",
+    "role": "Application Developer (Hybrid Cloud Management)",
+    "category": "Software",
+    "badge": "Urgent",
+    "logoBg": "bg-blue-800",
+    "location": "Bangalore",
+    "jobType": "Full-Time",
+    "batch": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "₹4.5 - 15 LPA (Band-Dependent)",
+    "experience": "Entry to Mid-Level (Check Req #135088)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP (Test Mail Confirm)",
+    "applyUrl": "https://careers.ibm.com/en_US/careers/JobDetail?jobId=135088&source=SN_LinkedIn",
+    "eligibility": [
+      "Bachelor's or Master's degree in Computer Science, Engineering, or a related technical field",
+      "Note: Requisition #135088 maps to Application Developer - Hybrid Cloud Management (check test mail criteria upon applying)",
+      "Strong foundation in Java, open-source cloud tooling, and multi-stack troubleshooting"
+    ],
+    "description": "IBM Consulting in Bangalore is hiring for Application Developer - Hybrid Cloud Management (Job ID: 135088). The role focuses on designing, building, and maintaining cloud-hosted enterprise applications using DevSecOps workflows, CI/CD pipelines, and hybrid cloud integration frameworks.",
+    "responsibilities": [
+      "Design, build, and maintain applications hosted across hybrid cloud platforms.",
+      "Apply DevSecOps practices, quality engineering, and automated CI/CD deployment workflows.",
+      "Troubleshoot and resolve multi-stack issues across Java, databases, and integration layers."
+    ],
+    "requirements": [
+      "Bachelor's degree in CS, IT, or Engineering.",
+      "Proficiency in Java, open-source frameworks, cloud platforms, and SQL/NoSQL databases.",
+      "Familiarity with CI/CD pipelines and DevSecOps security practices."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & IBM Online Assessment (Test Mail Confirmation)",
+      "Round 2: Technical Interview (Cloud, Java & Problem Solving)",
+      "Round 3: Managerial / HR Discussion"
+    ],
+    "snehalTips": "Make sure you confirm the assessment test link sent via email right after applying. Highlight Java, cloud fundamentals, and CI/CD projects prominently on your resume.",
+    "featured": true,
+    "tags": [
+      "IBM",
+      "Hybrid Cloud",
+      "Java",
+      "DevSecOps",
+      "Bangalore"
+    ]
+  },
+  {
+    "id": "128",
+    "slug": "deloitte-analyst-gps-operations-bengaluru-61816844",
+    "company": "Deloitte",
+    "role": "Analyst (GPS Operations & Industry Solutions)",
+    "category": "Non-Tech",
+    "badge": "Active",
+    "logoBg": "bg-lime-700",
+    "location": "Bangalore",
+    "jobType": "Full-Time",
+    "batch": [
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "₹6 - 8.5 LPA (Est.)",
+    "experience": "Freshers / 0-2 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://southasiacareers.deloitte.com/job/Bengaluru-Analyst-GPS-Bengaluru-Operations%2C-Industry-&-Domain-Solutions-GPS-Industry-Solution/61816844/",
+    "eligibility": [
+      "Bachelor's degree in Design, Engineering, Management, Computer Applications, or a related field",
+      "Eligible batches: 2024, 2025, 2026 graduates",
+      "Strong proficiency in MS PowerPoint, Excel, Word, and UI/UX fundamentals"
+    ],
+    "description": "Deloitte South Asia is hiring an Analyst for the Government & Public Services (GPS) Operations, Industry & Domain Solutions team in Bengaluru. You will support AI-enabled digital solutions, UI/UX prototyping, secondary market research, and client-facing pitch decks.",
+    "responsibilities": [
+      "Support UI/UX design assignments for AI applications, digital assets, and innovation initiatives.",
+      "Create high-impact executive presentations, pitch decks, and client-facing collateral.",
+      "Conduct secondary industry research and support project coordination and workshop management."
+    ],
+    "requirements": [
+      "Basic understanding of UI/UX design principles and wireframing tools.",
+      "Strong analytical, secondary research, and structured presentation skills.",
+      "Proficiency in MS PowerPoint, Excel, and Word with strong written communication."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & Aptitude / Psychometric Assessment",
+      "Round 2: Case / Portfolio & UI-UX Research Discussion",
+      "Round 3: Partner / HR Fitment Interview"
+    ],
+    "snehalTips": "Include a clean link to any UI/UX Figma prototypes, consulting case decks, or product research reports on your resume—Deloitte GPS values structured slide storytelling.",
+    "featured": true,
+    "tags": [
+      "Deloitte",
+      "Analyst",
+      "UI/UX",
+      "Consulting",
+      "Bangalore",
+      "Freshers"
+    ]
+  },
+  {
+    "id": "127",
+    "slug": "rubrik-software-engineer-intern-cpd-8166537",
+    "company": "Rubrik",
+    "role": "Software Engineer Intern (CPD)",
+    "category": "Internship",
+    "badge": "Hot",
+    "logoBg": "bg-emerald-700",
+    "location": "Bangalore",
+    "jobType": "Internship",
+    "batch": [
+      "2027"
+    ],
+    "salary": "₹1.2L/month",
+    "experience": "2027 Circuital Graduates (8.0+ CGPA)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://www.rubrik.com/company/careers/departments/job.8166537",
+    "eligibility": [
+      "Strictly for 2027 passout graduates in Circuital branches (CSE, IT, ECE, EEE)",
+      "Minimum CGPA of 8.0 and above with strong academic standing",
+      "Available for full-time onsite internship in Bengaluru (January – May)"
+    ],
+    "description": "Rubrik is hiring a Software Engineer (Continuous Product Development - CPD) Winter Intern in Bengaluru. You will own end-to-end engineering modules, enhance distributed product workflows, and resolve performance bottlenecks across Rubrik's enterprise software stack.",
+    "responsibilities": [
+      "Design, develop, test, deploy, and maintain core software components in production.",
+      "Diagnose and eliminate performance bottlenecks across backend and data stacks.",
+      "Take independent ownership of sprint deliverables and engineering milestones."
+    ],
+    "requirements": [
+      "Strong proficiency in at least one OOP language: Java, C/C++, Scala, or Python.",
+      "Solid grasp of Data Structures, Algorithms, Operating Systems, and system performance.",
+      "Pursuing Bachelor's or Master's in CS or Circuital branches (2027 batch, 8.0+ CGPA)."
+    ],
+    "selectionProcess": [
+      "Round 1: Online Coding Assessment (DSA & CS Fundamentals)",
+      "Round 2: 2x Technical Problem Solving & System Design Rounds",
+      "Round 3: Hiring Manager / Engineering Culture Fit Round"
+    ],
+    "snehalTips": "Rubrik DSA assessments test hard-medium Graph, DP, and OS/Concurrency fundamentals. Highlight your 8.0+ CGPA and C++/Java/Scala systems projects at the top.",
+    "featured": true,
+    "tags": [
+      "Rubrik",
+      "Internship",
+      "2027",
+      "Circuital",
+      "Bangalore",
+      "CPD"
+    ]
+  },
+  {
+    "id": "126",
+    "slug": "barclays-software-engineer-ai-103945370496",
+    "company": "Barclays",
+    "role": "Software Engineer (AI)",
+    "category": "Data & AI",
+    "badge": "Active",
+    "logoBg": "bg-sky-600",
+    "location": "Pune",
+    "jobType": "Full-Time",
+    "batch": [
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "salary": "14 LPA",
+    "experience": "2-5 yrs (Full Stack + GenAI)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://search.jobs.barclays/job/-/-/13015/103945370496",
+    "eligibility": [
+      "Bachelor's degree in Computer Science, Engineering, or equivalent software background",
+      "Target Batches: 2023, 2024, 2025 (Official JD maps to Full-Stack Java/React + GenAI / AVP expectations)",
+      "Hands-on expertise across React 18+, Java 21+, Spring Boot, AWS, and Agentic AI / RAG"
+    ],
+    "description": "Barclays in Pune is hiring a Software Engineer - AI to build production-grade Generative AI and agentic applications combining React/TypeScript frontends with Java/Spring Boot microservices on AWS. You will engineer RAG pipelines, MCP tool integrations, and automated AI evaluation guardrails.",
+    "responsibilities": [
+      "Build full-stack AI applications using React 18+ (TypeScript), Java 21+, and Spring Boot microservices.",
+      "Architect Generative AI and Agentic workflows with RAG, prompt versioning, and MCP integrations.",
+      "Deploy event-driven AWS serverless pipelines (Lambda, API Gateway, SNS/SQS) with CloudWatch observability."
+    ],
+    "requirements": [
+      "Deep proficiency in Java 21+, Spring Boot, RESTful APIs, and AWS Cloud (Lambda, SNS/SQS).",
+      "Advanced frontend expertise in React 18+, TypeScript, Redux Toolkit, and micro-frontends.",
+      "Practical experience with RAG, LLM evaluation frameworks, AI safety guardrails, and JUnit/Playwright."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & Technical Assessment",
+      "Round 2: Full-Stack & GenAI Architecture Interview",
+      "Round 3: Barclays Risk, Controls & Values Interview"
+    ],
+    "snehalTips": "Because the official posting includes AVP-tier Full-Stack + GenAI expectations, spotlight production Java/React microservices and concrete RAG/LLM evaluation metrics to stand out.",
+    "featured": true,
+    "tags": [
+      "Barclays",
+      "GenAI",
+      "Java",
+      "React",
+      "AWS",
+      "Pune"
+    ]
+  },
+  {
+    "id": "125",
+    "slug": "paypay-backend-engineer-4024283006",
+    "company": "PayPay",
+    "role": "Backend Engineer",
+    "category": "Software",
+    "badge": "Hot",
+    "logoBg": "bg-rose-600",
+    "location": "Gurugram",
+    "jobType": "Full-Time",
+    "batch": [
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "salary": "30 LPA",
+    "experience": "4+ yrs (Java & Distributed Systems)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://job-boards.greenhouse.io/pay2dc/jobs/4024283006",
+    "eligibility": [
+      "Degree in Computer Science/Engineering (or 5+ years equivalent SaaS platform experience)",
+      "Target Batches: 2021, 2022, 2023 (Official JD specifies 4+ years of Java/Scala/Go/Python backend experience)",
+      "Mandatory hands-on proficiency integrating AI coding tools into engineering workflows"
+    ],
+    "description": "PayPay India (supporting 75M+ payment users in Japan) is hiring a Backend Engineer in Gurugram to architect high-throughput distributed payment services. You will build resilient microservices using Java/Kotlin, Spring Boot, Kafka, Redis, DynamoDB, and Kubernetes while working in an AI-first engineering culture.",
+    "responsibilities": [
+      "Design and scale fault-tolerant, high-throughput backend systems powering digital payments.",
+      "Build distributed microservices and event-driven pipelines using Kafka, Redis, and NoSQL databases.",
+      "Drive root-cause debugging in production and leverage AI-augmented workflows for testing and code quality."
+    ],
+    "requirements": [
+      "4+ years of experience with Java (or Scala/Go/Python) and frameworks like Spring Boot.",
+      "Deep understanding of concurrency, distributed computing, DSA, NoSQL (DynamoDB/TiDB), and caching.",
+      "Hands-on exposure to AWS/GCP, Docker, Kubernetes, ArgoCD, and REST/Pub-Sub architectures."
+    ],
+    "selectionProcess": [
+      "Round 1: Coding / System Architecture Assessment",
+      "Round 2: Distributed Systems & Concurrency Deep Dive",
+      "Round 3: Engineering Leadership & Culture Fit"
+    ],
+    "snehalTips": "PayPay explicitly screens for distributed systems rigor (idempotency, Kafka, Redis) and active daily use of AI coding assistants—mention high-TPS scale metrics on your resume.",
+    "featured": true,
+    "tags": [
+      "PayPay",
+      "Backend",
+      "Java",
+      "Distributed Systems",
+      "Gurugram"
+    ]
+  },
+  {
+    "id": "124",
+    "slug": "ecolab-software-engineer-dynamics-crm-r00298658",
+    "company": "Ecolab",
+    "role": "Software Engineer (Dynamics CRM)",
+    "category": "Software",
+    "badge": "Closing Soon",
+    "logoBg": "bg-blue-700",
+    "location": "Bangalore",
+    "jobType": "Full-Time",
+    "batch": [
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "salary": "8 LPA",
+    "experience": "1-3 yrs (Verify Active Status)",
+    "postedDate": "Today",
+    "deadline": "Verify Portal Availability",
+    "applyUrl": "https://jobs.ecolab.com/global/en/job/EIYEIEUSR00298658EXTERNALENGLOBAL/Software-Engineer-Dynamics-CRM",
+    "eligibility": [
+      "Bachelor's degree in Computer Science, IT, or related engineering discipline",
+      "Eligible batches: 2022, 2023, 2024, 2025 graduates",
+      "Notice: Career portal currently displays an expiry banner for req R00298658 — check alternate active listings if closed"
+    ],
+    "description": "Ecolab in Bangalore is seeking a Software Engineer specializing in Microsoft Dynamics 365 CRM / CE development. You will build custom plugins, workflow activities, Power Automate flows, and Dataverse integrations using C#/.NET, JavaScript/TypeScript, and Azure DevOps.",
+    "responsibilities": [
+      "Develop Dynamics 365 CRM plugins, custom workflow activities, and form/view customizations.",
+      "Build REST API and Dataverse integrations using XRM SDK, FetchXML, and Power Automate.",
+      "Manage CRM solution deployments, SQL Server debugging, and production support via Azure DevOps."
+    ],
+    "requirements": [
+      "Hands-on experience with Microsoft Dynamics 365 CRM/CE, C#/.NET Framework, and Dataverse.",
+      "Proficiency in JavaScript/TypeScript, FetchXML, XRM SDK, Power Automate, and SQL Server.",
+      "Nice-to-have: Power Apps, PCF Controls, Azure Functions/Service Bus, and Dynamics certifications."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Shortlisting",
+      "Round 2: Technical Interview (Dynamics 365, C#/.NET & Dataverse)",
+      "Round 3: Managerial & HR Discussion"
+    ],
+    "snehalTips": "Because this req shows a closing warning on Ecolab's site, apply immediately or search 'Dynamics CRM' on Ecolab's Bangalore careers page for mirrored openings.",
+    "featured": false,
+    "tags": [
+      "Ecolab",
+      "Dynamics CRM",
+      "DotNet",
+      "Azure",
+      "Bangalore"
+    ]
+  },
+  {
+    "id": "123",
+    "slug": "tower-research-capital-quantitative-developer-7102180",
+    "company": "Tower Research Capital",
+    "role": "Quantitative Developer",
+    "category": "Software",
+    "badge": "Hot",
+    "logoBg": "bg-slate-700",
+    "location": "Gurugram",
+    "jobType": "Full-Time",
+    "batch": [
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "salary": "28 LPA",
+    "experience": "2+ yrs (C++ & Linux Systems)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://job-boards.greenhouse.io/embed/job_app?for=towerresearchcapital&token=7102180",
+    "eligibility": [
+      "Bachelor's degree or equivalent in Computer Science or a related quantitative field",
+      "Minimum 2 years of demonstrated on-the-job software engineering experience (preferably C++)",
+      "No prior finance experience required — pure low-latency systems engineering proficiency"
+    ],
+    "description": "Tower Research Capital is hiring a Quantitative Developer in Gurugram to build ultra-low-latency, high-throughput production trading and market-data research systems. Engineers work on performance-critical C++/Python tooling, simulation infrastructure, and risk-tracking pipelines in Linux environments.",
+    "responsibilities": [
+      "Design and implement ultra-low-latency code for production trading and research systems.",
+      "Build high-efficiency systems for historical market data access and trading simulations.",
+      "Automate production monitoring, risk-management tools, and performance-tracking utilities."
+    ],
+    "requirements": [
+      "2+ years of production software development experience in modern C/C++ and Python.",
+      "Strong command of Linux internals, low-latency optimization, and system troubleshooting.",
+      "Ability to operate independently in a fast-paced engineering environment; finance knowledge not required."
+    ],
+    "selectionProcess": [
+      "Round 1: Online C++ / Algorithms & Systems Assessment",
+      "Round 2: Deep-Dive C++, OS Internals & Low-Latency Interviews",
+      "Round 3: Quant Team Hiring Manager Discussion"
+    ],
+    "snehalTips": "Tower tests memory layout, cache locality, lock-free concurrency, and modern C++ deeply. Even without finance background, showcase bare-metal optimization or low-latency benchmarks.",
+    "featured": true,
+    "tags": [
+      "Tower Research",
+      "Quant",
+      "C++",
+      "Linux",
+      "HFT",
+      "Gurugram"
+    ]
+  },
+  {
+    "id": "122",
+    "slug": "mathworks-software-engineer-compiler-technologies-37146",
+    "company": "MathWorks",
+    "role": "Software Engineer (Compiler Technologies)",
+    "category": "Software",
+    "badge": "Hot",
+    "logoBg": "bg-orange-600",
+    "location": "Bangalore",
+    "jobType": "Full-Time",
+    "batch": [
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "salary": "30 LPA",
+    "experience": "Master's (0+ yrs) or Bachelor's + 3 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://www.mathworks.com/company/jobs/opportunities/37146-software-engineer-complier-technologies.html?s_eid=rcj_14343",
+    "eligibility": [
+      "Bachelor's degree with 3+ years of experience, OR a Master's degree (CS/EE or equivalent)",
+      "At least 2 years of practical C++ programming experience",
+      "Strong knowledge of modern compiler technologies, algorithmic abstraction, and OOP"
+    ],
+    "description": "MathWorks is hiring a Software Engineer in Compiler Technologies for the Embedded Coder product team in Bengaluru. You will design novel compiler optimization algorithms and code-generation architectures that compile MATLAB and Simulink models into efficient embedded C/C++ code.",
+    "responsibilities": [
+      "Design innovative compiler optimization techniques and integrate them into the Embedded Coder environment.",
+      "Develop modular, high-performance C++ compiler passes across the full SDLC.",
+      "Author technical specifications, write automated test suites, and collaborate with global engineering teams."
+    ],
+    "requirements": [
+      "2+ years of strong practical C++ development experience and solid object-oriented design skills.",
+      "Foundational expertise in modern compiler technologies (IR, static analysis, code generation).",
+      "Strong algorithmic thinking, abstraction capability, and written/verbal communication."
+    ],
+    "selectionProcess": [
+      "Round 1: Technical Coding Assessment (C++ & Algorithms)",
+      "Round 2: Compiler Design, OOP & C++ Deep-Dive Interviews",
+      "Round 3: Engineering Manager & HR Interview"
+    ],
+    "snehalTips": "Mention any LLVM, AST/IR transformation, static analysis, or Embedded Coder / C++ compiler coursework prominently—MathWorks places huge weight on clean OOP design and C++ depth.",
+    "featured": true,
+    "tags": [
+      "MathWorks",
+      "Compilers",
+      "C++",
+      "Embedded Coder",
+      "Bangalore"
+    ]
+  },
+  {
+    "id": "121",
+    "slug": "aspentech-cpp-developer-r6599",
+    "company": "AspenTech",
+    "role": "C++ Developer",
+    "category": "Software",
+    "badge": "Closing Soon",
+    "logoBg": "bg-indigo-600",
+    "location": "Bangalore",
+    "jobType": "Full-Time",
+    "batch": [
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "salary": "10 LPA",
+    "experience": "1-3 yrs (Verify Req R6599)",
+    "postedDate": "Today",
+    "deadline": "Verify Portal Availability",
+    "applyUrl": "https://aspentech.wd5.myworkdayjobs.com/aspentech/job/Bengaluru-India/C---Developers_R6599",
+    "eligibility": [
+      "Bachelor's or Master's degree in Computer Science, Mathematics, Physics, or related field",
+      "Eligible batches: 2022, 2023, 2024 graduates (Geoscience/mathematical modeling background is a plus)",
+      "Notice: Requisition R6599 may rotate quickly on Workday — check AspenTech Bangalore listings if closed"
+    ],
+    "description": "AspenTech in Bengaluru is hiring C++ Developers (Req R6599) to build and optimize geophysical and industrial simulation software across desktop and web platforms. You will write high-performance, multi-threaded C++17 code and troubleshoot complex algorithmic bottlenecks.",
+    "responsibilities": [
+      "Design, build, and maintain efficient, reusable C++ code for simulation and geophysical systems.",
+      "Analyze performance, algorithmic complexity, and stability bottlenecks across Windows and Linux.",
+      "Collaborate within globally distributed Agile teams to deliver customer-driven features."
+    ],
+    "requirements": [
+      "Strong expertise in modern C++ (C++17+), Object-Oriented Programming, and design patterns.",
+      "Hands-on experience with multi-threading and cross-platform Windows/Linux development.",
+      "Familiarity with modern web or cloud stacks is an added advantage."
+    ],
+    "selectionProcess": [
+      "Round 1: Online C++ & Problem-Solving Test",
+      "Round 2: Technical Interview (C++17, OOP, Multi-Threading)",
+      "Round 3: Engineering Manager & HR Discussion"
+    ],
+    "snehalTips": "Emphasize multi-threading, memory management, and cross-platform C++17 experience. If req R6599 is filled when opening the link, search active Bengaluru C++ listings on AspenTech Workday.",
+    "featured": false,
+    "tags": [
+      "AspenTech",
+      "C++",
+      "Multi-threading",
+      "Linux",
+      "Bangalore"
+    ]
+  },
+  {
+    "id": "120",
+    "slug": "nvidia-asic-verification-engineer-jr2020484",
+    "company": "NVIDIA",
+    "role": "ASIC Verification Engineer",
+    "category": "Core Engineering",
+    "badge": "Hot",
+    "logoBg": "bg-green-700",
+    "location": "Hyderabad",
+    "jobType": "Full-Time",
+    "batch": [
+      "2025",
+      "2026",
+      "2027"
+    ],
+    "salary": "20 LPA",
+    "experience": "Freshers / 0-2 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Hyderabad/ASIC-Verification-Engineer_JR2020484",
+    "eligibility": [
+      "B.E./B.Tech or M.E./M.Tech in Computer Science, ECE, Electrical Engineering, or equivalent",
+      "0 to 2 years of experience (open to 2025, 2026, and 2027 engineering graduates)",
+      "Strong foundation in C, C++, Python, and computer/SoC architecture fundamentals"
+    ],
+    "description": "NVIDIA (Hyderabad) is hiring an entry-level ASIC Verification Engineer (JR2020484) for the SoCV Infrastructure & Test-Frameworks team. You will build bare-metal boot tests, multi-platform verification infrastructure, and silicon bring-up tooling across RTL, C-models, FPGA, and NVIDIA CPU/GPU/Tegra SoCs.",
+    "responsibilities": [
+      "Build SoCV testbench infrastructure and multi-platform frameworks across RTL, C-sim, Emulation, and Silicon.",
+      "Develop bare-metal (no-OS) boot flows and utilities covering DMA, interrupts, MMU/IOMMU, and security IPs.",
+      "Automate test reuse and collaborate with architecture and design teams on silicon bring-up."
+    ],
+    "requirements": [
+      "Strong programming proficiency in C, C++, and Python.",
+      "Solid grasp of Computer/SoC Architecture (CPU, memory, DMA, interrupts, boot devices).",
+      "Exposure to Verilog/SystemVerilog, OS internals, or bare-metal/driver programming is a plus."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & NVIDIA Technical Test (C, C++, Digital & Architecture)",
+      "Round 2: 2x Technical Interviews (Embedded C/C++, SoC Architecture & Debugging)",
+      "Round 3: Hiring Manager / Behavioral Discussion"
+    ],
+    "snehalTips": "This role blends systems software (C/C++/Python) with SoC hardware bring-up—focus on pointers, bitwise logic, DMA/interrupts, and RTL/simulation projects on your resume.",
+    "featured": true,
+    "tags": [
+      "NVIDIA",
+      "ASIC Verification",
+      "C++",
+      "SoC",
+      "Hyderabad",
+      "Freshers"
+    ]
+  },
+  {
+    "id": "119",
+    "slug": "accendra-health-junior-servicenow-developer-70102",
+    "company": "Accendra Health",
+    "role": "Junior ServiceNow Developer",
+    "category": "Software",
+    "badge": "Active",
+    "logoBg": "bg-cyan-700",
+    "location": "India",
+    "jobType": "Full-Time",
+    "batch": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "5 LPA",
+    "experience": "Freshers / 0-2 yrs",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://accendra.wd504.myworkdayjobs.com/AccendraCareers/job/3610-Accendra-India/Junior-ServiceNow-Developer-1_REQ_26_70102",
+    "eligibility": [
+      "Bachelor's degree in Computer Science, IT, BCA, MCA, or related engineering discipline",
+      "Eligible batches: 2023, 2024, 2025, 2026 graduates",
+      "Foundational knowledge of ServiceNow ITSM, JavaScript scripting, and platform workflows"
+    ],
+    "description": "Accendra Health (India operations supporting Apria and Byram Healthcare) is hiring a Junior ServiceNow Developer-1. You will support enterprise ServiceNow platform administration, ITSM workflow automation, catalog items, and JavaScript-based client/server customizations.",
+    "responsibilities": [
+      "Configure and customize ServiceNow forms, catalog items, UI policies, and ITSM workflows.",
+      "Write clean Client Scripts, Business Rules, and Flow Designer automations using JavaScript.",
+      "Collaborate with healthcare IT support teams to resolve platform defects and manage tickets."
+    ],
+    "requirements": [
+      "Understanding of ServiceNow platform basics (ITSM, Business Rules, Client Scripts, Glide API).",
+      "Proficiency in JavaScript fundamentals and basic REST/SOAP integration concepts.",
+      "ServiceNow Certified System Administrator (CSA) or micro-certifications are a strong plus."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & HR Outreach",
+      "Round 2: Technical Interview (ServiceNow Basics & JavaScript)",
+      "Round 3: Managerial Fitment Discussion"
+    ],
+    "snehalTips": "If you hold a ServiceNow CSA certification or have built custom Flow Designer workflows in a Personal Developer Instance (PDI), put it right under your Skills section.",
+    "featured": true,
+    "tags": [
+      "Accendra Health",
+      "ServiceNow",
+      "JavaScript",
+      "ITSM",
+      "Freshers"
+    ]
+  },
+  {
+    "id": "118",
+    "slug": "truveta-software-engineer-backend-services-6105750004",
+    "company": "Truveta",
+    "role": "Software Engineer (Backend Services)",
+    "category": "Software",
+    "badge": "Active",
+    "logoBg": "bg-teal-600",
+    "location": "Hyderabad",
+    "jobType": "Full-Time",
+    "batch": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "salary": "15 LPA",
+    "experience": "0-2+ yrs (2+ yrs preferred per JD)",
+    "postedDate": "Today",
+    "deadline": "Apply ASAP",
+    "applyUrl": "https://job-boards.greenhouse.io/truveta/jobs/6105750004",
+    "eligibility": [
+      "Bachelor's degree in Computer Science, Software Engineering, or equivalent practical experience",
+      "Target Batches: 2023, 2024, 2025, 2026 (Official JD prefers 2+ years backend API/cloud experience)",
+      "Hands-on experience with C#, .NET / .NET Core, RESTful APIs, and Microsoft Azure"
+    ],
+    "description": "Truveta is building its founding India Development Center (IDC) in Hyderabad and hiring a Software Engineer - Backend Services. You will design, develop, and operate secure, observable, cloud-native microservices using C#, .NET Core, and Microsoft Azure to power large-scale healthcare data platforms.",
+    "responsibilities": [
+      "Design, build, test, and maintain RESTful APIs, background workers, and microservices in C#/.NET.",
+      "Deploy and operate scalable, secure services running on Microsoft Azure with CI/CD pipelines.",
+      "Implement observability (structured logging, tracing, metrics) and adhere to healthcare data security standards."
+    ],
+    "requirements": [
+      "Hands-on programming experience with C#, .NET / .NET Core, ASP.NET Core, and Entity Framework.",
+      "Experience designing REST APIs, distributed backend services, and relational/NoSQL databases.",
+      "Familiarity with Microsoft Azure services, Docker/Kubernetes, unit testing, and CI/CD workflows."
+    ],
+    "selectionProcess": [
+      "Round 1: Resume Screening & Online Technical Assessment",
+      "Round 2: C# / .NET Backend & System Design Interviews",
+      "Round 3: Engineering Manager & IDC Leadership Round"
+    ],
+    "snehalTips": "Because Truveta IDC is hiring early founding team members in Hyderabad, showcase .NET Core Web APIs, Azure deployments, and clean test/observability practices.",
+    "featured": true,
+    "tags": [
+      "Truveta",
+      "Backend",
+      "C#",
+      ".NET",
+      "Azure",
+      "Hyderabad"
+    ]
+  },
+  {
     "id": "117",
     "slug": "amazon-quality-associate-lmaq-10403906",
     "company": "Amazon",
